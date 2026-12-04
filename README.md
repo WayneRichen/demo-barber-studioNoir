@@ -15,13 +15,13 @@ npm run dev
 
 ## 部署到 GitHub Pages
 
+使用 GitHub Actions 自動部署（`.github/workflows/deploy.yml`）：
+
+1. 推送到 GitHub repo 的 `main` 分支
+2. repo → Settings → Pages → Source 選 **GitHub Actions**
+3. 之後每次推送 `main` 都會自動 lint、build 並部署；也可以在 Actions 頁面手動執行
+
 `vite.config.js` 已設定 `base: './'`，任何 repo 名稱都能直接部署。
-
-```bash
-npm run deploy   # build 後推送 dist 到 gh-pages 分支
-```
-
-接著在 GitHub repo → Settings → Pages，Source 選 `gh-pages` 分支。
 
 ## 預約邏輯
 
