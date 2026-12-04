@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir: #0c0c0b;
+  --color-coal: #141413;
+  --color-graphite: #1d1c1a;
+  --color-line: #2c2a27;
+  --color-ivory: #ece6db;
+  --color-warm: #a9a297;
+  --color-mute: #6e6960;
+  --color-bronze: #b08d57;
+  --color-bronze-light: #caa874;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "Inter", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-noir text-ivory font-sans font-light;
+    letter-spacing: 0.02em;
+  }
+  ::selection {
+    @apply bg-bronze text-noir;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+}
+@utility eyebrow {
+  @apply text-[11px] font-medium tracking-[0.35em] text-bronze;
+}
+@utility display {
+  @apply font-serif font-medium leading-[1.15] tracking-wide;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-3 px-8 py-4 text-[13px] tracking-[0.25em] transition-all duration-500;
+}
+@utility btn-gold {
+  @apply btn bg-bronze text-noir hover:bg-bronze-light;
+}
+@utility btn-line {
+  @apply btn border border-ivory/30 text-ivory hover:border-bronze hover:text-bronze;
+}
+@utility field {
+  @apply w-full border-b border-line bg-transparent py-3 text-ivory placeholder:text-mute focus:border-bronze focus:outline-none transition-colors;
+}
+
+/* 細膩的顆粒感，增加雜誌質地 */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
